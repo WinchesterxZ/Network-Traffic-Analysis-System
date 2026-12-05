@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="toolbar">
+    <label class="field">Severity
+      <select id="f-severity">
+        <option value="">All severities</option>
+        <option>critical</option><option>high</option>
+        <option>medium</option><option>low</option>
+      </select>
+    </label>
+    <label class="field">Detection
+      <select id="f-detector">
+        <option value="">All detections</option>
+        <option value="port_scan">Port scan</option>
+        <option value="arp_spoof">ARP spoofing</option>
+        <option value="dns_tunnel">DNS tunnelling</option>
+        <option value="exfiltration">Possible exfiltration</option>
+        <option value="brute_force">Brute-force attempts</option>
+      </select>
+    </label>
+    <label class="field">Status
+      <select id="f-status">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="investigating">Investigating</option>
+        <option value="resolved">Resolved</option>
+        <option value="false_positive">False positive</option>
+      </select>
+    </label>
+    <label class="field grow">Search <input type="text" id="f-search" placeholder="IP address or alert text"></label>
+    <button class="button" id="apply" type="button">Apply filters</button>
+    <button class="button secondary" id="export-csv" type="button">Export CSV</button>
+    <button class="button secondary" id="export-json" type="button">Export JSON</button>
+  </div>
+  <div id="alerts"></div>
+  <div class="pager">
+    <button class="button secondary" id="prev" type="button">Previous</button>
+    <span id="page-info" class="small muted"></span>
+    <button class="button secondary" id="next" type="button">Next</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

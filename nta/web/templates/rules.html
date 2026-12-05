@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted">Each detection module can be enabled, tuned, or restored to its documented
+defaults. Changes are saved in the database and apply immediately; detector state
+(sliding windows, ARP table) resets when rules change.</p>
+<div id="rules"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rules.js') }}"></script>
+{% endblock %}

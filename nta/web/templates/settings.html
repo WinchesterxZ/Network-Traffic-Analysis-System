@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<form id="settings-form">
+  <section class="panel">
+    <h2>Capture defaults</h2>
+    <div class="form-grid">
+      <label class="field">Default interface <select id="s-interface"></select></label>
+      <label class="field">Default BPF filter <input type="text" id="s-bpf" placeholder="tcp or udp or arp"></label>
+      <label class="field">Capture queue size <input type="number" id="s-queue" min="100" max="100000"></label>
+      <label class="checkbox"><input type="checkbox" id="s-record"> Record live capture to PCAP by default</label>
+      <label class="checkbox"><input type="checkbox" id="s-preview"> Store redacted payload preview (first 128 bytes)</label>
+    </div>
+    <p class="small muted">Payload previews are off by default so sensitive content is not stored.
+    Queue size applies after an application restart.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Network</h2>
+    <div class="form-grid">
+      <label class="field">Internal network ranges (one CIDR per line)
+        <textarea id="s-networks"></textarea></label>
+      <label class="field">Gateway IP (optional) <input type="text" id="s-gateway" placeholder="192.168.1.1"></label>
+      <label class="field">Trusted ARP mappings (one per line: IP = MAC)
+        <textarea id="s-trusted" placeholder="192.168.1.1 = aa:bb:cc:dd:ee:ff"></textarea></label>
+    </div>
+    <p class="small muted">Internal ranges decide traffic direction and exfiltration detection.
+    A trusted gateway mapping makes gateway MAC changes critical alerts.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Data retention</h2>
+    <div class="form-grid">
+      <label class="field">Maximum stored packets <input type="number" id="s-max-packets" min="1000" max="1000000"></label>
+      <label class="field">Keep packets (days) <input type="number" id="s-packet-days" min="1" max="365"></label>
+      <label class="field">Maximum stored alerts <input type="number" id="s-max-alerts" min="100" max="100000"></label>
+      <label class="field">Keep closed alerts (days) <input type="number" id="s-alert-days" min="1" max="3650"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Notifications</h2>
+    <p class="small muted">Webhook URLs are read from the SLACK_WEBHOOK_URL and
+    DISCORD_WEBHOOK_URL environment variables. They are never stored in the database
+    or shown here. Notifications are off until you enable a channel.</p>
+    <div class="form-grid">
+      <label class="checkbox"><input type="checkbox" id="s-slack"> Slack <span class="muted" id="slack-state"></span></label>
+      <label class="checkbox"><input type="checkbox" id="s-discord"> Discord <span class="muted" id="discord-state"></span></label>
+      <label class="checkbox"><input type="checkbox" id="s-desktop"> Desktop notification</label>
+      <label class="field">Minimum severity
+        <select id="s-min-severity">
+          <option>low</option><option>medium</option>
+          <option>high</option><option>critical</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar" style="margin:12px 0 0">
+      <button class="button secondary" type="button" data-test="slack">Send Slack test</button>
+      <button class="button secondary" type="button" data-test="discord">Send Discord test</button>
+      <button class="button secondary" type="button" data-test="desktop">Send desktop test</button>
+    </div>
+    <h3 style="margin-top:16px">Recent deliveries</h3>
+    <div id="deliveries"></div>
+  </section>
+
+  <button class="button" type="submit">Save settings</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

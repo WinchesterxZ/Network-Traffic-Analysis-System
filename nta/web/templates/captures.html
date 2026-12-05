@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Import a PCAP file for offline analysis</h2>
+  <p class="small muted">Imported packets are labelled as PCAP data everywhere and are never
+  presented as live traffic. Maximum file size 50 MB. Only import captures you are authorised to inspect.</p>
+  <form id="upload-form" class="toolbar" style="margin:0">
+    <label class="field grow">Capture file (.pcap / .pcapng)
+      <input type="file" id="upload-file" accept=".pcap,.pcapng,.cap" required>
+    </label>
+    <button class="button" type="submit" id="upload-button">Import and analyse</button>
+  </form>
+  <p class="small" id="import-status"></p>
+</section>
+
+<section class="panel"><h2>Capture files</h2><div id="files"></div></section>
+<section class="panel"><h2>Capture sessions</h2><div id="sessions"></div></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/captures.js') }}"></script>
+{% endblock %}

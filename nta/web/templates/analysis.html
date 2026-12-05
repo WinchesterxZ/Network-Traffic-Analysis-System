@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted">Statistics below are calculated from stored packets (live capture and imported
+PCAP files). Passively observed hosts are not a complete network inventory: hosts that sent
+no traffic past the capture point do not appear.</p>
+<section class="grid cols-2">
+  <div class="panel"><h2>Observed hosts</h2><div id="hosts"></div></div>
+  <div class="panel"><h2>Protocol distribution</h2><div class="chart-box small"><canvas id="protocol-chart"></canvas></div><div id="protocols"></div></div>
+</section>
+<section class="grid cols-2">
+  <div class="panel"><h2>Traffic direction</h2><div id="directions"></div>
+    <p class="small muted">Direction uses the internal network ranges from Settings.</p></div>
+  <div class="panel"><h2>Top source to destination pairs</h2><div id="pairs"></div></div>
+</section>
+<section class="panel"><h2>Observed flows</h2><div id="flows"></div></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

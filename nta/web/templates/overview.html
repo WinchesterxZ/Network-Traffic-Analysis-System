@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel" aria-labelledby="capture-heading">
+  <h2 id="capture-heading">Capture control</h2>
+  <div class="toolbar" style="margin-bottom:8px">
+    <label class="field">Network interface
+      <select id="interface"></select>
+    </label>
+    <label class="field grow">BPF filter (optional)
+      <input type="text" id="bpf" placeholder="tcp or udp or arp">
+    </label>
+    <label class="checkbox"><input type="checkbox" id="record"> Record to PCAP file</label>
+    <button class="button" id="start" type="button">Start capture</button>
+    <button class="button secondary" id="restart" type="button">Restart</button>
+    <button class="button danger" id="stop" type="button">Stop</button>
+  </div>
+  <p class="small muted" id="capture-note">
+    Live capture shows traffic visible to the selected interface. Monitoring a whole
+    switched network needs a SPAN port, network TAP, gateway, or host-based deployment.
+  </p>
+</section>
+
+<div class="toolbar">
+  <label class="field">Statistics range
+    <select id="range">
+      <option value="15">Last 15 minutes</option>
+      <option value="60">Last hour</option>
+      <option value="1440">Last 24 hours</option>
+      <option value="0" selected>All stored data</option>
+    </select>
+  </label>
+  <span class="small muted" id="source-note"></span>
+</div>
+
+<section class="grid cols-6" aria-label="Key statistics">
+  <div class="stat"><div class="label">Packets</div><div class="value" id="stat-packets">—</div><div class="sub">in selected range</div></div>
+  <div class="stat"><div class="label">Traffic volume</div><div class="value" id="stat-bytes">—</div><div class="sub">captured bytes</div></div>
+  <div class="stat"><div class="label">Packet rate</div><div class="value" id="stat-pps">—</div><div class="sub">packets / second</div></div>
+  <div class="stat"><div class="label">Throughput</div><div class="value" id="stat-throughput">—</div><div class="sub">current</div></div>
+  <div class="stat"><div class="label">Active alerts</div><div class="value" id="stat-alerts">—</div><div class="sub">new or investigating</div></div>
+  <div class="stat"><div class="label">High + critical</div><div class="value" id="stat-high">—</div><div class="sub">active alerts</div></div>
+</section>
+
+<section class="grid cols-2" style="margin-top:16px">
+  <div class="panel"><h2>Traffic over time</h2><div class="chart-box"><canvas id="traffic-chart"></canvas></div></div>
+  <div class="panel"><h2>Protocol distribution</h2><div class="chart-box"><canvas id="protocol-chart"></canvas></div></div>
+</section>
+
+<section class="grid cols-2">
+  <div class="panel"><h2>Top source addresses</h2><div id="top-sources"></div></div>
+  <div class="panel"><h2>Top destination addresses</h2><div id="top-destinations"></div></div>
+</section>
+
+<section class="panel">
+  <h2>Recent security alerts</h2>
+  <div id="recent-alerts"></div>
+  <p class="small" style="margin-top:8px"><a href="/alerts">Open the alerts page</a> to investigate.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

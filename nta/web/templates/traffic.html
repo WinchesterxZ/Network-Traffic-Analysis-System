@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="toolbar">
+    <label class="field">Protocol
+      <select id="f-protocol">
+        <option value="">All protocols</option>
+        <option>TCP</option><option>UDP</option><option>DNS</option>
+        <option>HTTP</option><option>TLS</option><option>ARP</option>
+        <option>ICMP</option><option>ICMPv6</option><option>OTHER</option>
+      </select>
+    </label>
+    <label class="field">Source of data
+      <select id="f-source">
+        <option value="">Live + PCAP</option>
+        <option value="live">Live capture only</option>
+        <option value="pcap">Imported PCAP only</option>
+      </select>
+    </label>
+    <label class="field">Source IP <input type="text" id="f-src" placeholder="192.168.1.10"></label>
+    <label class="field">Destination IP <input type="text" id="f-dst" placeholder="8.8.8.8"></label>
+    <label class="field">Port <input type="number" id="f-port" min="0" max="65535" placeholder="443"></label>
+    <label class="field grow">Search <input type="text" id="f-search" placeholder="IP, hostname, summary text"></label>
+    <button class="button" id="apply" type="button">Apply filters</button>
+    <button class="button secondary" id="pause" type="button">Pause view</button>
+  </div>
+  <p class="small muted" id="pause-note">The view refreshes every 3 seconds. Pausing the view does not stop capture.</p>
+  <div id="packets"></div>
+  <div class="pager">
+    <button class="button secondary" id="prev" type="button">Previous</button>
+    <span id="page-info" class="small muted"></span>
+    <button class="button secondary" id="next" type="button">Next</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/traffic.js') }}"></script>
+{% endblock %}
